@@ -30,7 +30,7 @@ services:
     healthcheck: *node-healthcheck
 
   
-    gateway:
+  gateway:
     build:
       context: ./APIGateway_Microservice
     ports:
