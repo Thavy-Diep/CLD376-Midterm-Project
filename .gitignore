@@ -2,3 +2,4 @@
 **/.env
 **/logs/
 k8s/secret.yaml
+postman_collection.json
