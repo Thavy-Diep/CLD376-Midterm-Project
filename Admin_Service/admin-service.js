@@ -60,13 +60,14 @@ app.post("/createconcert", async (req, res) => {
   }
 });
 
-app.delete("/deleteconcert/:id", async (req, res) => {
-  if (!mongoose.isValidObjectId(req.params.id)) {
+app.delete("/deleteconcert", async (req, res) => {
+  const { concertId } = req.body || {};
+  if (!mongoose.isValidObjectId(concertId)) {
     return res.status(400).json({ message: "Invalid concert ID" });
   }
 
   try {
-    const concert = await Concert.findById(req.params.id);
+    const concert = await Concert.findById(concertId);
     if (!concert) {
       return res.status(404).json({ message: "Concert not found" });
     }
@@ -88,12 +89,13 @@ app.delete("/deleteconcert/:id", async (req, res) => {
   }
 });
 
-app.put("/updateconcert/:id", async (req, res) => {
-  if (!mongoose.isValidObjectId(req.params.id)) {
+app.put("/updateconcert", async (req, res) => {
+  const body = req.body || {};
+  const { concertId } = body;
+  if (!mongoose.isValidObjectId(concertId)) {
     return res.status(400).json({ message: "Invalid concert ID" });
   }
 
-  const body = req.body || {};
   const updates = {};
   for (const field of editableFields) {
     if (Object.prototype.hasOwnProperty.call(body, field)) {
@@ -105,7 +107,7 @@ app.put("/updateconcert/:id", async (req, res) => {
   }
 
   try {
-    const concert = await Concert.findById(req.params.id);
+    const concert = await Concert.findById(concertId);
     if (!concert) {
       return res.status(404).json({ message: "Concert not found" });
     }

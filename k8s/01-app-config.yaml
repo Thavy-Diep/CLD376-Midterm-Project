@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: concert-booking-config
+  namespace: concert-booking
+data:
+  REGISTRATION_SERVICE_URL: "http://registration:5001"
+  LOGIN_SERVICE_URL: "http://login:5002"
+  USER_SERVICE_URLS: "http://user:5000"
+  ADMIN_SERVICE_URL: "http://admin:5003"
+  LOG_DIR: "/var/log/concert-booking"

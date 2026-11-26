@@ -6,9 +6,11 @@ const requireRole = require("./auth");
 const connectDB = require("./dbconnect");
 const Booking = require("./booking_schema");
 const Concert = require("./concert_schema");
+const requestLogger = require("./request-logger");
 
 const app = express();
 app.use(express.json());
+app.use(requestLogger);
 
 function userIdFromToken(user) {
   return String(user.id || user.sub || user.email || "");
@@ -95,13 +97,14 @@ app.post("/bookticket", requireRole("user"), async (req, res) => {
   }
 });
 
-app.patch("/cancelticket/:id", requireRole("user"), async (req, res) => {
-  if (!mongoose.isValidObjectId(req.params.id)) {
+app.patch("/cancelticket", requireRole("user"), async (req, res) => {
+  const { bookingId } = req.body || {};
+  if (!mongoose.isValidObjectId(bookingId)) {
     return res.status(400).json({ message: "Invalid booking ID" });
   }
 
   try {
-    const booking = await Booking.findById(req.params.id);
+    const booking = await Booking.findById(bookingId);
     if (!booking) {
       return res.status(404).json({ message: "Booking not found" });
     }
